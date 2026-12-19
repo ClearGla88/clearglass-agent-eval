@@ -1,0 +1,30 @@
+name: Agent policy gate
+
+on:
+  pull_request:
+    paths:
+      - "agent/transcript.jsonl"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # Evaluate the agent's proposed tool calls against the repo policy.
+      # Uses the published action; for local development replace with ./path.
+      - name: Evaluate agent transcript
+        id: eval
+        uses: ClearGla88/clearglass-agent-eval@main
+        with:
+          transcript: agent/transcript.jsonl
+          policy: agent/policy.json
+          fail-on: deny
+
+      - name: Echo counts
+        run: |
+          echo "allowed=${{ steps.eval.outputs.allowed }}"
+          echo "denied=${{ steps.eval.outputs.denied }}"
+          echo "flagged=${{ steps.eval.outputs.approval-flagged }}"

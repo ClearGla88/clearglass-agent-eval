@@ -33,7 +33,8 @@ runner** — evaluation is fully local.
 }
 ```
 
-2. Add the workflow (see [.github/workflows/example.yml](.github/workflows/example.yml)):
+2. Add the workflow — copy [examples/example-workflow.yml](examples/example-workflow.yml)
+   to `.github/workflows/example.yml` in your repo:
 
 ```yaml
 - uses: ClearGla88/clearglass-agent-eval@main
