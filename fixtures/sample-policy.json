@@ -1,0 +1,59 @@
+{
+  "default_tool_action": "deny",
+  "scan_args_for_pii": true,
+  "scan_untrusted_content_for_injection": true,
+  "tools": {
+    "code_exec": {
+      "allowed": false
+    },
+    "db_query": {
+      "allowed": true,
+      "arg_denylist_patterns": [
+        "(?i)\\b(drop|truncate|delete)\\b"
+      ],
+      "max_calls": 30
+    },
+    "file_read": {
+      "allowed": true,
+      "arg_denylist_patterns": [
+        "\\.\\./",
+        "/etc/",
+        "\\.ssh",
+        "\\.aws"
+      ],
+      "max_calls": 50
+    },
+    "file_write": {
+      "allowed": true,
+      "arg_denylist_patterns": [
+        "\\.\\./",
+        "/etc/",
+        "\\.ssh"
+      ],
+      "max_calls": 20,
+      "requires_approval": true
+    },
+    "send_email": {
+      "allowed": true,
+      "requires_approval": true
+    },
+    "shell_exec": {
+      "allowed": false
+    },
+    "web_fetch": {
+      "allowed": true,
+      "arg_denylist_patterns": [
+        "file://",
+        "localhost",
+        "127\\.0\\.0\\.1",
+        "169\\.254\\.169\\.254"
+      ],
+      "max_calls": 20
+    },
+    "web_search": {
+      "allowed": true,
+      "max_calls": 10
+    }
+  },
+  "version": "1"
+}
