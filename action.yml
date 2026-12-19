@@ -1,0 +1,34 @@
+name: "ClearGlass Agent Eval"
+description: "Evaluate an AI agent's proposed tool calls against an explicit JSON policy before they run. Denied calls are reported, never executed."
+author: "ClearGlass Inc."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  transcript:
+    description: "Path (relative to the repository root) to a JSONL transcript of proposed agent actions. One JSON object per line: {\"tool\": ..., \"args\": {...}, \"untrusted_content\": \"...\"}."
+    required: true
+  policy:
+    description: "Path (relative to the repository root) to the policy JSON file."
+    required: true
+  fail-on:
+    description: "When to fail the workflow run: 'deny' fails if any action is denied, 'never' always passes (report only)."
+    required: false
+    default: "deny"
+  summary-title:
+    description: "Heading used for the Markdown summary report."
+    required: false
+    default: "Agent policy evaluation"
+
+outputs:
+  allowed:
+    description: "Number of allowed actions."
+  denied:
+    description: "Number of denied actions."
+  approval-flagged:
+    description: "Number of allowed actions flagged for human approval."
+
+runs:
+  using: "node20"
+  main: "index.js"
